@@ -1,0 +1,49 @@
+<!-- docs - Developed by acidvegas in HTML (https://github.com/acidvegas) -->
+<!-- logo.svg -->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="link" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="420" y2="420">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#bae6fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="240" rx="28" fill="url(#bg)"/>
+
+  <!-- mark: the icon's # of mesh links, scaled into a 180 box -->
+  <g transform="translate(30 30) scale(0.3515625)">
+    <g fill="none" stroke="#38bdf8" stroke-linecap="round">
+      <path d="M 364 150 A 58 58 0 0 1 382 196" stroke-width="12" opacity="0.9"/>
+      <path d="M 378 116 A 96 96 0 0 1 414 194" stroke-width="12" opacity="0.6"/>
+      <path d="M 392 82 A 134 134 0 0 1 446 192" stroke-width="12" opacity="0.3"/>
+    </g>
+    <g stroke="url(#link)" stroke-width="18" stroke-linecap="round">
+      <line x1="221" y1="92" x2="181" y2="420"/>
+      <line x1="343" y1="92" x2="303" y2="420"/>
+      <line x1="106" y1="196" x2="420" y2="196"/>
+      <line x1="92" y1="316" x2="406" y2="316"/>
+    </g>
+    <g fill="#0f172a" stroke="#7dd3fc" stroke-width="8">
+      <circle cx="221" cy="92" r="16"/><circle cx="343" cy="92" r="16"/>
+      <circle cx="181" cy="420" r="16"/><circle cx="303" cy="420" r="16"/>
+      <circle cx="106" cy="196" r="16"/><circle cx="420" cy="196" r="16"/>
+      <circle cx="92" cy="316" r="16"/><circle cx="406" cy="316" r="16"/>
+    </g>
+    <g fill="#4ade80" stroke="#0f172a" stroke-width="7">
+      <circle cx="208" cy="196" r="28"/><circle cx="330" cy="196" r="28" fill="#38bdf8"/>
+      <circle cx="194" cy="316" r="28"/><circle cx="316" cy="316" r="28"/>
+    </g>
+  </g>
+
+  <text x="240" y="118" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="1" fill="url(#word)">ZERO RELAY CHAT</text>
+  <text x="243" y="166" font-family="ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="25" fill="#7dd3fc">IRC without the internet</text>
+  <text x="243" y="200" font-family="ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="17" fill="#64748b">802.15.4 mesh  ·  nRF52840  ·  signed  ·  encrypted  ·  self-healing</text>
+</svg>

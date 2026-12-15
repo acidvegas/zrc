@@ -1,0 +1,2 @@
+nodes deg pres_s pttl chat_s | local%  wide%    dm%  pres%   ver% |  air% airmax cpumax
+  800 300    300    4    120 |   91.6   93.3   99.1   88.0   94.5 |  94.7  156.3   12.6

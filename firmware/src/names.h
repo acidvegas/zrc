@@ -1,0 +1,38 @@
+// src - Developed by acidvegas in C (https://github.com/acidvegas)
+// names.h
+
+/* Default display names: a node with no name set is called names[id[7]] */
+static const char *const names[256] = {
+	"alex", "alice", "amber", "amy", "andy", "anna", "april", "ari",
+	"arlo", "ash", "aspen", "aubrey", "ava", "bailey", "beau", "bella",
+	"ben", "blair", "blake", "bo", "bree", "brett", "brook", "bruno",
+	"cal", "cam", "cara", "carl", "casey", "cass", "cedar", "chad",
+	"chloe", "cleo", "cody", "cole", "colin", "cora", "cruz", "dale",
+	"dan", "dana", "dante", "dara", "dash", "dawn", "dean", "dee",
+	"del", "devin", "dex", "diego", "dina", "dom", "drew", "duke",
+	"dylan", "eden", "eli", "ella", "ellis", "emma", "enzo", "eric",
+	"erin", "esme", "etta", "eva", "evan", "ezra", "faye", "felix",
+	"fern", "finn", "flint", "flo", "ford", "fox", "fran", "gabe",
+	"gail", "gemma", "gene", "gia", "gil", "gina", "glen", "grace",
+	"greg", "gus", "hal", "hana", "hank", "harper", "hazel", "heath",
+	"holly", "hope", "hugo", "ian", "ida", "iggy", "ines", "ira",
+	"iris", "isaac", "ivan", "ivy", "jack", "jade", "jake", "jamie",
+	"jane", "jay", "jean", "jed", "jen", "jess", "jet", "jill",
+	"jo", "joel", "joey", "jon", "jude", "jules", "june", "kai",
+	"kara", "kate", "kay", "keith", "kim", "kip", "kira", "kit",
+	"knox", "kyle", "lana", "lane", "lark", "lee", "leo", "lev",
+	"liam", "lily", "lina", "lionel", "liz", "lola", "lou", "luca",
+	"lucy", "luke", "luna", "lyle", "mac", "mae", "max", "maya",
+	"meg", "mia", "mike", "milo", "mina", "miro", "moe", "molly",
+	"nash", "nate", "neil", "nell", "nico", "nina", "noah", "noel",
+	"nora", "nova", "oak", "olive", "omar", "opal", "oren", "oscar",
+	"otis", "owen", "paige", "pat", "paz", "penny", "pete", "piper",
+	"quin", "rae", "ralph", "ray", "reed", "remy", "rex", "rhea",
+	"rio", "rita", "rob", "roman", "rory", "rosa", "ross", "roy",
+	"ruby", "rudy", "ruth", "ryan", "sage", "sal", "sam", "sara",
+	"scout", "sean", "seth", "shay", "sid", "sky", "sol", "stan",
+	"sue", "tad", "tara", "ted", "tess", "theo", "tia", "tim",
+	"toby", "tom", "tony", "tori", "troy", "uma", "val", "vera",
+	"vic", "vince", "wade", "walt", "wes", "will", "wren", "xena",
+	"yara", "yuri", "zack", "zane", "zara", "zeke", "zoe", "bob",
+};

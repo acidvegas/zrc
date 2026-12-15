@@ -1,0 +1,65 @@
+/* Pro Micro flash layout with MCUboot behind the UF2 bootloader.
+ *
+ * 0x00000  SoftDevice area (left untouched, the UF2 bootloader expects it)
+ * 0x26000  MCUboot           48 KB  (the UF2 bootloader jumps here)
+ * 0x32000  slot0           380 KB  (running image)
+ * 0x91000  slot1           376 KB  (OTA download, swap-using-move needs slot0 one page larger)
+ * 0xEF000  storage          20 KB  (settings: identity key, nick, radio)
+ * 0xF4000  UF2 bootloader
+ *
+ * Changing this layout needs a USB reflash of every node: OTA cannot move partitions.
+ */
+
+/ {
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+	};
+};
+
+&flash0 {
+	/delete-node/ partitions;
+
+	partitions {
+		ranges;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		sd_partition: partition@0 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x00000000 0x00026000>;
+			label = "SoftDevice";
+			read-only;
+		};
+
+		boot_partition: partition@26000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x00026000 0x0000c000>;
+			label = "mcuboot";
+		};
+
+		slot0_partition: partition@32000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x00032000 0x0005f000>;
+			label = "image-0";
+		};
+
+		slot1_partition: partition@91000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x00091000 0x0005e000>;
+			label = "image-1";
+		};
+
+		storage_partition: partition@ef000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x000ef000 0x00005000>;
+			label = "storage";
+		};
+
+		uf2_partition: partition@f4000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x000f4000 0x0000c000>;
+			label = "UF2";
+			read-only;
+		};
+	};
+};

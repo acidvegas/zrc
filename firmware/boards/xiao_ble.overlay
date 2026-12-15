@@ -1,0 +1,19 @@
+/* Gateway: shrink the app partition and keep the node OTA image after it */
+&code_partition {
+	reg = <0x00027000 0x00060000>;
+};
+
+&flash0 {
+	partitions {
+		ota_partition: partition@87000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x00087000 0x00065000>;
+			label = "ota";
+		};
+	};
+};
+
+/* Keep the top 8 KB of RAM out of the app: it holds the crash record across a reboot (see sys.c) */
+&sram0 {
+	reg = <0x20000000 0x3e000>;
+};

@@ -1,0 +1,93 @@
+/* Pro Micro nRF52840 (nice!nano clone) built on the Feather UF2 board:
+ * same Adafruit bootloader (SoftDevice v6 layout), MCUboot at 0x26000.
+ *
+ * Wiring: OLED SDA -> 017, SCL -> 020, VCC -> VCC, GND -> GND
+ *         button between 022 and GND
+ */
+
+#include "zrc_node_partitions.dtsi"
+
+&pinctrl {
+	i2c0_zrc: i2c0_zrc {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 0, 17)>,
+				<NRF_PSEL(TWIM_SCL, 0, 20)>;
+		};
+	};
+	i2c0_zrc_sleep: i2c0_zrc_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 0, 17)>,
+				<NRF_PSEL(TWIM_SCL, 0, 20)>;
+			low-power-enable;
+		};
+	};
+};
+
+/ {
+	chosen {
+		zephyr,display = &oled;
+	};
+
+	/* The LiPo feeds VDDH on these boards, so the SAADC reads it as VDDH/5 */
+	zephyr,user {
+		zrc-vddh-battery;
+	};
+
+	/* The VCC pin is switched by P0.13 on nice!nano-style boards */
+	vcc_ctrl: vcc-ctrl {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc";
+		enable-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
+		regulator-boot-on;
+		regulator-always-on;
+		startup-delay-us = <50000>;
+	};
+};
+
+&led0 {
+	gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
+};
+
+&button0 {
+	gpios = <&gpio0 22 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+};
+
+&i2c0 {
+	pinctrl-0 = <&i2c0_zrc>;
+	pinctrl-1 = <&i2c0_zrc_sleep>;
+	clock-frequency = <I2C_BITRATE_FAST>;
+
+	oled: ssd1306@3c {
+		compatible = "solomon,ssd1306";
+		reg = <0x3c>;
+		width = <128>;
+		height = <64>;
+		segment-offset = <0>;
+		page-offset = <0>;
+		display-offset = <0>;
+		multiplex-ratio = <63>;
+		segment-remap;
+		com-invdir;
+		prechargep = <0x22>;
+		/* Initialised from main() once the switched VCC rail has settled */
+		zephyr,deferred-init;
+	};
+};
+
+/* Feather peripherals whose pins collide with ours or aren't fitted */
+&qspi {
+	status = "disabled";
+};
+
+&spi1 {
+	status = "disabled";
+};
+
+&uart0 {
+	status = "disabled";
+};
+
+/* Keep the top 8 KB of RAM out of the app: it holds the crash record across a reboot (see sys.c) */
+&sram0 {
+	reg = <0x20000000 0x3e000>;
+};

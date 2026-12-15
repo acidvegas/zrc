@@ -1,0 +1,14 @@
+keys/
+dist/
+firmware/build-*/
+firmware/src/admin_key.h
+firmware/tests/corpus/
+firmware/tests/test_core
+firmware/tests/fuzz_core
+firmware/tests/fuzz.log
+firmware/tests/crash-*
+firmware/tests/leak-*
+firmware/tests/timeout-*
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,8 @@
+/* MCUboot gets the same flash layout as the node app and runs from boot_partition. */
+#include "../boards/zrc_node_partitions.dtsi"
+
+/ {
+	chosen {
+		zephyr,code-partition = &boot_partition;
+	};
+};
