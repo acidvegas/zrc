@@ -1,5 +1,8 @@
 <p align="center"><img src="docs/logo.svg" alt="Zero Relay Chat" width="760"></p>
 
+> [!WARNING]
+> **ZRC is entirely experimental.** The protocol, the firmware and this repo can change at any time, and the wire format is not stable. It has been tested on real hardware with only three nodes and a gateway. Every number about hundreds or thousands of users comes from a simulator, not from a real crowd. Do not rely on it for anything that matters.
+
 Zero Relay Chat *(ZRC)* is IRC without the internet. Every user carries a small radio, every radio is also a relay, and together they form a self-healing mesh that carries channels, nicknames and encrypted private messages with no towers, no Wi-Fi, no servers and no accounts.
 
 It runs on IEEE 802.15.4, the 2.4 GHz radio inside Zigbee and Thread. That radio is everywhere and almost nobody uses it for people. It moves sensor readings and light switch commands around a house. ZRC uses it for chat instead, and is built to hold up in the places where phones stop working: festivals, malls, campgrounds, stadiums, outages and protests, with hundreds to thousands of people in range of each other.
@@ -26,13 +29,36 @@ It runs on IEEE 802.15.4, the 2.4 GHz radio inside Zigbee and Thread. That radio
 
 ## Hardware
 
-| Part                                   | Role        | Notes                                                                                                                            |
-|----------------------------------------|-------------|----------------------------------------------------------------------------------------------------------------------------------|
-| Pro Micro nRF52840 *(nice!nano clone)* | Node        | nRF52840, 1 MB flash, 256 KB RAM, LiPo charger, Adafruit UF2 bootloader. [Teyleten 3-pack](https://www.amazon.com/dp/B0CYLNZ6V4) |
-| 0.96in SSD1306 OLED, 128x64, I2C       | Node screen | Any 4-pin I2C SSD1306 at address 0x3C                                                                                            |
-| Push button                            | Node input  | Momentary, normally open                                                                                                         |
-| 3.7V LiPo                              | Node power  | Any single cell with a JST or soldered leads                                                                                     |
-| Seeed XIAO nRF52840 *(or Sense)*       | Gateway     | Plugged into the computer that runs the web console and IRC server                                                               |
+### Parts list
+
+This is what the test mesh is built from: three nodes and one gateway.
+
+| Part | Role | Where |
+| --- | --- | --- |
+| Pro Micro nRF52840 *(nice!nano clone, Teyleten, 3-pack)* | Node | [Amazon](https://www.amazon.com/dp/B0CYLNZ6V4) |
+| 0.96in SSD1306 OLED, 128x64, I2C | Node screen | [Amazon](https://www.amazon.com/dp/B0G9HKMLN9) or [Amazon](https://www.amazon.com/dp/B0F6SGQ9LZ) |
+| 6x6mm tactile push button | Node input | [Amazon](https://www.amazon.com/dp/B07X8T9D2Q) |
+| 3.7V LiPo, 250 mAh *(small)* | Node power | [Amazon](https://www.amazon.com/dp/B08FD3V6TF) |
+| 3.7V LiPo, 2000 mAh *(long life)* | Node power | [Amazon](https://www.amazon.com/dp/B0FPCWFFYB) |
+| Seeed XIAO nRF52840 *(or Sense)* | Gateway | [Seeed Studio](https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html) |
+
+Any SSD1306 at I2C address 0x3C, any momentary button and any single-cell LiPo will do. The battery solders to the Pro Micro's `B+` and `B-` pads, so the plug type doesn't matter.
+
+### Better radios
+
+The Pro Micro and the XIAO nRF52840 both use a small chip or PCB antenna with no connector for an external one. Range is the biggest limit on a mesh like this: every extra metre a node reaches is fewer hops for every message. A board with a real external antenna is the obvious upgrade.
+
+[Seeed's XIAO nRF54L15](https://www.seeedstudio.com/XIAO-nRF54L15-p-6493.html) *(about $10, also as a [Sense](https://www.seeedstudio.com/XIAO-nRF54L15-Sense-p-6494.html) version)* is the best fit we know of:
+
+- Its radio does 802.15.4, the same as the nRF52840.
+- It has an onboard ceramic antenna **and** an external antenna connector, with an RF switch between them.
+- It is the size of the XIAO gateway, with a LiPo charger built in.
+
+Things to know before buying:
+
+- The connector is **IPEX4** *(also sold as MHF4)*, smaller than U.FL. A standard U.FL antenna won't fit; get an IPEX4 2.4 GHz antenna or an IPEX4 to U.FL pigtail.
+- The RF switch is controlled by firmware, and needs power even to use the onboard antenna.
+- **ZRC does not run on it yet.** It is a different chip *(nRF54L15, not nRF52840)*, so the firmware needs a board port. It has not been built or tested on it.
 
 ### Node wiring
 
@@ -210,7 +236,7 @@ Without power control the same 2000-person room gets 30% on `#local`.
 
 The limit is not how many people there are but how many messages per second an area carries. 1000 people each sending a line every 30 s is about 33 messages a second.
 
-These numbers come from the simulator. The firmware has been tested on real hardware with three nodes and a gateway, not with hundreds.
+These numbers come from the simulator. The firmware has been tested on real hardware with three nodes and a gateway, not with hundreds, so treat them as a design target, not a result.
 
 ## Building
 
